@@ -8,10 +8,22 @@
 # Bewusst enthaelt das Abbild keinen Anwendungscode: Der Auftritt wird zur
 # Laufzeit eingehaengt. Deshalb kann es oeffentlich stehen.
 
-FROM php:8.2-apache
+# PHP 8.5 bekommt Sicherheitsupdates bis Ende 2029 (8.2 nur bis Ende 2026).
+# Vor einem Wechsel laufen die Pruefungen des Webservers im neuen Abbild durch -
+# auch die aelterer Fassungen, denn 'latest' holen sich auch Anlagen ohne Update.
+FROM php:8.5-apache
 
 # uploads.ini vorab kopieren (wie im Original-Image)
 COPY uploads.ini /usr/local/etc/php/conf.d/uploads.ini
+
+# Meldungen von PHP gehoeren ins Protokoll des Containers, nie in eine Antwort:
+# Die Fotobox liest JSON, ein Hinweis davor macht es unlesbar. Eigene Datei und
+# nicht uploads.ini, weil manche Anlagen dort ihre eigene einhaengen.
+RUN printf '%s\n' \
+        'display_errors = Off' \
+        'log_errors = On' \
+        'error_reporting = E_ALL & ~E_DEPRECATED' \
+        > /usr/local/etc/php/conf.d/rcb-meldungen.ini
 
 # Original-Build-Schritte (rekonstruiert aus `docker history` des bestehenden
 # fotobox-bilder:1.0) plus pdo_mysql/mysqli fuer MariaDB/MySQL-Anbindung.
