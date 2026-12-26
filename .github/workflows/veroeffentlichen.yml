@@ -76,7 +76,7 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.ABBILD }}:latest
           labels: |
             org.opencontainers.image.title=RAWCaptureBooth Selfhosted-Webserver (Laufzeit)
-            org.opencontainers.image.description=Apache mit PHP 8.2 und den Erweiterungen, die der Selfhosted-Webserver braucht. Enthaelt keinen Anwendungscode.
+            org.opencontainers.image.description=Apache mit PHP 8.5 und den Erweiterungen, die der Selfhosted-Webserver braucht. Enthaelt keinen Anwendungscode.
             org.opencontainers.image.version=${{ steps.fassung.outputs.fassung }}
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.url=https://rawcapturebooth.app

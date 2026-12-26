@@ -8,7 +8,7 @@ ghcr.io/rawcapturebooth/rcb-webserver:latest
 
 ## Was drin ist — und was nicht
 
-Drin ist Apache mit PHP 8.2 und genau den Erweiterungen, die der Webserver
+Drin ist Apache mit PHP 8.5 und genau den Erweiterungen, die der Webserver
 braucht: GD (mit JPEG und WebP), ZIP, PDO/MySQL und mysqli, dazu `mod_rewrite`,
 angehobene Grenzen für Uploads und die Verzeichnisregeln für `/var/www/html`.
 
@@ -44,6 +44,13 @@ nicht – das geschieht erst, wenn es ausdrücklich neu geholt wird
 (`docker compose pull`, in Portainer „Re-pull image“, in Coolify beim
 erneuten Bereitstellen). Wer eine Anlage auf einem Stand festhalten will,
 trägt statt `latest` die Nummer ein, etwa `:1.2.0`.
+
+## Meldungen von PHP
+
+Seit 1.3.0 läuft das Abbild mit PHP 8.5 (Sicherheitsupdates bis Ende 2029).
+Meldungen von PHP stehen im Protokoll des Containers und nie in einer Antwort
+des Webservers. Wer eine eigene `uploads.ini` einhängt, behält das: Die Angaben
+liegen in einer eigenen Datei, `rcb-meldungen.ini`.
 
 ## Dateirechte beim Start
 
